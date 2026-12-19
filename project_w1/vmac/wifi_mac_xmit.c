@@ -393,6 +393,9 @@ netdev_tx_t wifi_mac_hardstart(struct sk_buff *skb, struct net_device *dev)
     struct drv_txdesc *ptxdesc = NULL;
     unsigned char error = 0;
 
+    if (skb != NULL)
+        os_skb_set_tid(skb, 0);
+
     if (aml_wifi_is_enable_rf_test())
         goto bad;
 
